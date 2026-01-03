@@ -1,0 +1,156 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:AMR_Monitor.Views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AMR_Monitor.Views.DashboardView">
+    
+    <Grid>
+        <!-- ダッシュボード情報 -->
+        <Grid Background="#242222" Margin="20">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="20">
+                <!-- ヘッダー -->
+                <TextBlock Text="📊 ロボット状態ダッシュボード" 
+                           FontSize="28" 
+                           Foreground="White"
+                           FontWeight="Bold"
+                           Margin="0,10,0,20"/>
+
+                <!-- 基本情報 -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="基本情報" FontSize="16" Foreground="#aaaaaa" Margin="0,0,0,5"/>
+                    
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="ロボット状態" FontSize="13" Foreground="#888888"/>
+                        <TextBlock Text="移動中" FontSize="20" Foreground="White" FontWeight="Bold"/>
+                        <TextBlock Text="目的地: エリアB-3" FontSize="12" Foreground="#bbbbbb"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="5" Margin="0,10,0,0">
+                        <TextBlock Text="バッテリー" FontSize="13" Foreground="#888888"/>
+                        <TextBlock Text="78%" FontSize="20" Foreground="White" FontWeight="Bold"/>
+                        <ProgressBar Height="6" 
+                                     Minimum="0" 
+                                     Maximum="100" 
+                                     Value="78"
+                                     Foreground="#666666"
+                                     Background="#1a1a1a"
+                                     Margin="0,3,0,3"/>
+                        <TextBlock Text="残り稼働時間: 3.2時間" FontSize="11" Foreground="#888888"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="5" Margin="0,10,0,0">
+                        <TextBlock Text="接続状態" FontSize="13" Foreground="#888888"/>
+                        <TextBlock Text="接続中" FontSize="20" Foreground="White" FontWeight="Bold"/>
+                        <TextBlock Text="WiFi: AMR-Network" FontSize="12" Foreground="#bbbbbb"/>
+                        <TextBlock Text="信号強度: -45 dBm" FontSize="11" Foreground="#888888"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Separator Background="#444444" Height="1"/>
+
+                <!-- 位置・速度 -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="位置・速度" FontSize="16" Foreground="#aaaaaa" Margin="0,0,0,5"/>
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto" ColumnSpacing="15">
+                        <StackPanel Grid.Column="0" Spacing="5">
+                            <TextBlock Text="現在位置" FontSize="13" Foreground="#888888"/>
+                            <StackPanel Orientation="Horizontal" Spacing="20" Margin="0,5,0,0">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="X座標" FontSize="11" Foreground="#888888"/>
+                                    <TextBlock Text="12.45 m" FontSize="17" Foreground="White" FontWeight="Bold"/>
+                                </StackPanel>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="Y座標" FontSize="11" Foreground="#888888"/>
+                                    <TextBlock Text="8.32 m" FontSize="17" Foreground="White" FontWeight="Bold"/>
+                                </StackPanel>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="角度" FontSize="11" Foreground="#888888"/>
+                                    <TextBlock Text="135°" FontSize="17" Foreground="White" FontWeight="Bold"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="5">
+                            <TextBlock Text="移動速度" FontSize="13" Foreground="#888888"/>
+                            <TextBlock Text="0.85 m/s" FontSize="20" Foreground="White" FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal" Spacing="15" Margin="0,5,0,0">
+                                <TextBlock Text="最高速度: 1.2 m/s" FontSize="11" Foreground="#888888"/>
+                                <TextBlock Text="平均: 0.65 m/s" FontSize="11" Foreground="#888888"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <Separator Background="#444444" Height="1"/>
+
+                <!-- センサー・エラー・タスク -->
+                <StackPanel Spacing="10">
+                    <TextBlock Text="詳細情報" FontSize="16" Foreground="#aaaaaa" Margin="0,0,0,5"/>
+                    <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto" ColumnSpacing="15">
+                        <StackPanel Grid.Column="0" Spacing="5">
+                            <TextBlock Text="センサー" FontSize="13" Foreground="#888888"/>
+                            <StackPanel Spacing="4" Margin="0,5,0,0">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="●" Foreground="#666666" FontSize="12"/>
+                                    <TextBlock Text="LiDAR: 正常" Foreground="White" FontSize="12"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="●" Foreground="#666666" FontSize="12"/>
+                                    <TextBlock Text="カメラ: 正常" Foreground="White" FontSize="12"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="●" Foreground="#666666" FontSize="12"/>
+                                    <TextBlock Text="超音波: 正常" Foreground="White" FontSize="12"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="5">
+                            <TextBlock Text="エラー情報" FontSize="13" Foreground="#888888"/>
+                            <TextBlock Text="エラーなし" FontSize="17" Foreground="White" FontWeight="Bold" Margin="0,3,0,0"/>
+                            <TextBlock Text="最終チェック: 2026/01/02 14:32" FontSize="11" Foreground="#888888" Margin="0,5,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Spacing="5">
+                            <TextBlock Text="タスク" FontSize="13" Foreground="#888888"/>
+                            <TextBlock Text="現在: 搬送ミッション #127" FontSize="12" Foreground="White" Margin="0,3,0,0"/>
+                            <ProgressBar Height="5" 
+                                         Minimum="0" 
+                                         Maximum="100" 
+                                         Value="65"
+                                         Foreground="#666666"
+                                         Background="#1a1a1a"
+                                         Margin="0,5,0,3"/>
+                            <TextBlock Text="進捗: 65% 完了" FontSize="11" Foreground="#888888"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <Separator Background="#444444" Height="1"/>
+
+                <!-- システム通知 -->
+                <Border Background="#2d2d2d"
+                        BorderBrush="#555555"
+                        BorderThickness="1"
+                        CornerRadius="5"
+                        Padding="15">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="システム通知" 
+                                   FontSize="14" 
+                                   Foreground="#aaaaaa"
+                                   FontWeight="SemiBold"/>
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="• 次回メンテナンス: 2026/01/05" FontSize="13" Foreground="White"/>
+                            <TextBlock Text="• 充電推奨: バッテリー残量が80%を下回りました" FontSize="13" Foreground="#cccccc"/>
+                            <TextBlock Text="• システム正常動作中" FontSize="13" Foreground="#bbbbbb"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

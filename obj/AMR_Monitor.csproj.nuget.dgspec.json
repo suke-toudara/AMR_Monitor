@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/yoshida/study/AMR_Monitor/AMR_Monitor.csproj": {}
+  },
+  "projects": {
+    "/home/yoshida/study/AMR_Monitor/AMR_Monitor.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/yoshida/study/AMR_Monitor/AMR_Monitor.csproj",
+        "projectName": "AMR_Monitor",
+        "projectPath": "/home/yoshida/study/AMR_Monitor/AMR_Monitor.csproj",
+        "packagesPath": "/home/yoshida/.nuget/packages/",
+        "outputPath": "/home/yoshida/study/AMR_Monitor/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/yoshida/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "AssimpNet": {
+              "target": "Package",
+              "version": "[4.1.0, )"
+            },
+            "Avalonia": {
+              "target": "Package",
+              "version": "[11.3.10, )"
+            },
+            "Avalonia.Desktop": {
+              "target": "Package",
+              "version": "[11.3.10, )"
+            },
+            "Avalonia.Diagnostics": {
+              "target": "Package",
+              "version": "[11.3.10, )"
+            },
+            "Avalonia.Fonts.Inter": {
+              "target": "Package",
+              "version": "[11.3.10, )"
+            },
+            "Avalonia.Themes.Fluent": {
+              "target": "Package",
+              "version": "[11.3.10, )"
+            },
+            "CommunityToolkit.Mvvm": {
+              "target": "Package",
+              "version": "[8.2.1, )"
+            },
+            "MQTTnet": {
+              "target": "Package",
+              "version": "[5.0.1.1416, )"
+            },
+            "OpenTK.Graphics": {
+              "target": "Package",
+              "version": "[4.9.4, )"
+            },
+            "OpenTK.Mathematics": {
+              "target": "Package",
+              "version": "[4.9.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.308/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

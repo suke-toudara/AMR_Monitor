@@ -1,0 +1,234 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AMR_Monitor.Views.SettingsView">
+    
+    <Grid Background="#242222">
+        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="40" Spacing="20">
+                <TextBlock Text="⚙️ 設定" 
+                           FontSize="32" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"
+                           Margin="0 0 0 20"/>
+                
+                <!-- AMR設定パネル -->
+                <Border Background="#2a2a2a"
+                        BorderBrush="#555555"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        Padding="20">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="AMR 設定" 
+                                   FontSize="20" 
+                                   FontWeight="Bold"
+                                   Foreground="White"/> 
+                        
+                        <!-- 操作モード設定 -->
+                        <Border Background="#333333" 
+                                BorderBrush="#666666" 
+                                BorderThickness="1" 
+                                CornerRadius="5" 
+                                Padding="15">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="操作モード" 
+                                           FontSize="16" 
+                                           FontWeight="SemiBold"
+                                           Foreground="LightGray"/>
+                                <StackPanel Orientation="Horizontal" Spacing="20">
+                                    <RadioButton Name="AutoModeRadio" 
+                                                Content="自動" 
+                                                GroupName="ControlMode"
+                                                IsChecked="True"
+                                                Foreground="White"
+                                                FontSize="14"/>
+                                    <RadioButton Name="ManualModeRadio" 
+                                                Content="手動" 
+                                                GroupName="ControlMode"
+                                                Foreground="White"
+                                                FontSize="14"/>
+                                </StackPanel>
+                                <TextBlock Text="現在のモード状態がMQTTで送信されます"
+                                           FontSize="12"
+                                           Foreground="Gray"
+                                           Margin="0 5 0 0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+                
+                <!-- パラメータ設定エリア -->
+                <Grid ColumnDefinitions="*,Auto,*">
+                    <!-- 左側: 走行パラメータ -->
+                    <Border Grid.Column="0"
+                            Background="#2a2a2a"
+                            BorderBrush="#555555"
+                            BorderThickness="2"
+                            CornerRadius="8"
+                            Padding="20"
+                            Margin="0 0 10 0">
+                        <StackPanel Spacing="15">
+                            <TextBlock Text="走行パラメータ" 
+                                       FontSize="20" 
+                                       FontWeight="Bold"
+                                       Foreground="White"/> 
+                            
+                            <!-- 最高速度 -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="最高速度 (m/s)" 
+                                           Foreground="LightGray"
+                                           FontSize="14"/>
+                                <NumericUpDown Name="MaxVelocityInput"
+                                               Value="1.0" 
+                                               Minimum="0.1"
+                                               Maximum="5.0"
+                                               Increment="0.1"
+                                               FormatString="F2"
+                                               Background="#333333"
+                                               Foreground="White"/>
+                            </StackPanel>
+                            
+                            <!-- 加速度 -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="加速度 (m/s²)" 
+                                           Foreground="LightGray"
+                                           FontSize="14"/>
+                                <NumericUpDown Name="MaxAccelerationInput"
+                                               Value="0.5" 
+                                               Minimum="0.1"
+                                               Maximum="3.0"
+                                               Increment="0.1"
+                                               FormatString="F2"
+                                               Background="#333333"
+                                               Foreground="White"/>
+                            </StackPanel>
+                            
+                            <!-- 回転最大速度 -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="回転最大速度 (rad/s)" 
+                                           Foreground="LightGray"
+                                           FontSize="14"/>
+                                <NumericUpDown Name="MaxAngularVelocityInput"
+                                               Value="1.0" 
+                                               Minimum="0.1"
+                                               Maximum="3.14"
+                                               Increment="0.1"
+                                               FormatString="F2"
+                                               Background="#333333"
+                                               Foreground="White"/>
+                            </StackPanel>
+                            
+                            <!-- 回転加速度 -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="回転加速度 (rad/s²)" 
+                                           Foreground="LightGray"
+                                           FontSize="14"/>
+                                <NumericUpDown Name="MaxAngularAccelerationInput"
+                                               Value="0.5" 
+                                               Minimum="0.1"
+                                               Maximum="2.0"
+                                               Increment="0.1"
+                                               FormatString="F2"
+                                               Background="#333333"
+                                               Foreground="White"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    
+                    <GridSplitter Grid.Column="1" 
+                                  Width="5" 
+                                  Background="#555555"
+                                  ResizeDirection="Columns"/>
+                    
+                    <!-- 右側: 経路追従パラメータ -->
+                    <Border Grid.Column="2"
+                            Background="#2a2a2a"
+                            BorderBrush="#555555"
+                            BorderThickness="2"
+                            CornerRadius="8"
+                            Padding="20"
+                            Margin="10 0 0 0">
+                        <StackPanel Spacing="15">
+                            <TextBlock Text="経路追従パラメータ" 
+                                       FontSize="20" 
+                                       FontWeight="Bold"
+                                       Foreground="White"/> 
+                            
+                            <!-- Lookahead距離 -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="Lookahead距離 (m)" 
+                                           Foreground="LightGray"
+                                           FontSize="14"/>
+                                <NumericUpDown Name="LookaheadDistanceInput"
+                                               Value="0.5" 
+                                               Minimum="0.1"
+                                               Maximum="3.0"
+                                               Increment="0.1"
+                                               FormatString="F2"
+                                               Background="#333333"
+                                               Foreground="White"/>
+                            </StackPanel>
+                            
+                            <!-- 経路許容誤差 -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="経路許容誤差 (m)" 
+                                           Foreground="LightGray"
+                                           FontSize="14"/>
+                                <NumericUpDown Name="PathToleranceInput"
+                                               Value="0.1" 
+                                               Minimum="0.01"
+                                               Maximum="1.0"
+                                               Increment="0.01"
+                                               FormatString="F2"
+                                               Background="#333333"
+                                               Foreground="White"/>
+                            </StackPanel>
+                            
+                            <!-- 目標到達判定距離 -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="目標到達判定距離 (m)" 
+                                           Foreground="LightGray"
+                                           FontSize="14"/>
+                                <NumericUpDown Name="GoalDistanceInput"
+                                               Value="0.2" 
+                                               Minimum="0.05"
+                                               Maximum="1.0"
+                                               Increment="0.05"
+                                               FormatString="F2"
+                                               Background="#333333"
+                                               Foreground="White"/>
+                            </StackPanel>
+                            
+                            <!-- PID ゲイン (Kp) -->
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="PID ゲイン Kp" 
+                                           Foreground="LightGray"
+                                           FontSize="14"/>
+                                <NumericUpDown Name="PidKpInput"
+                                               Value="1.0" 
+                                               Minimum="0.0"
+                                               Maximum="10.0"
+                                               Increment="0.1"
+                                               FormatString="F2"
+                                               Background="#333333"
+                                               Foreground="White"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                
+                <!-- 設定適用ボタン -->
+                <Button Name="ApplySettingsButton"
+                        Content="設定を適用"
+                        HorizontalAlignment="Center"
+                        Padding="30 10"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Background="#0078D4"
+                        Foreground="White"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

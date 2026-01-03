@@ -1,0 +1,105 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AMR_Monitor.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1800" d:DesignHeight="950"
+        x:Class="AMR_Monitor.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="AMR_Monitor"
+        Width="1800"
+        Height="950"
+        Background="#242222ff">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" Background="#ffffffff" Foreground="White">
+        <MenuItem Header="_File">
+            <MenuItem Header="設定ファイル"/>
+            <Separator/>
+            <MenuItem Header="_Exit"/>
+        </MenuItem>
+        <MenuItem Header="_Edit">
+            <MenuItem Header="Copy"/>
+            <MenuItem Header="Paste"/>
+        </MenuItem>
+        </Menu>
+        <SplitView IsPaneOpen="{Binding IsPaneOpen}"
+            DisplayMode="Inline"
+            OpenPaneLength="300"
+            Background="rgba(38, 119, 20, 0.88)">
+            <SplitView.Pane>
+                <DockPanel Background="#2d5a2d">
+                    <Button DockPanel.Dock="Top"
+                            Command="{Binding TogglePaneCommand}"
+                            Content="❯"
+                            FontSize="20"
+                            Width="40"
+                            Height="40"
+                            HorizontalAlignment="Left"
+                            Background="#2d5a2d"
+                            Foreground="White"
+                            Margin="5"/>
+                    <StackPanel>
+                        <Button Margin="5" 
+                                Background="#383838" 
+                                Foreground="White"
+                                HorizontalContentAlignment="Left"
+                                Padding="10"
+                                Command="{Binding NavigateToDashboardCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⛵" FontSize="20" Margin="0,0,10,0"/>
+                                <TextBlock Text="SIRANUI Status" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Margin="5" 
+                                Background="#383838" 
+                                Foreground="White"
+                                HorizontalContentAlignment="Left"
+                                Padding="10"
+                                Command="{Binding NavigateToStatusMonitorCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📊" FontSize="20" Margin="0,0,10,0"/>
+                                <TextBlock Text="Status Monitor" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Margin="5" 
+                                Background="#383838" 
+                                Foreground="White"
+                                HorizontalContentAlignment="Left"
+                                Padding="10"
+                                Command="{Binding NavigateToSettingsCommand}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚙️" FontSize="20" Margin="0,0,10,0"/>
+                                <TextBlock Text="Settings" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </DockPanel>
+            </SplitView.Pane>
+            <Grid Background="#242222">
+                <Button Command="{Binding TogglePaneCommand}"
+                        Content="❮"
+                        FontSize="20"
+                        Width="40"
+                        Height="40"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Background="Transparent"
+                        Foreground="White"
+                        Margin="5"
+                        IsVisible="{Binding IsPaneClosed}"
+                        ZIndex="100"/>
+                
+                <ContentControl Content="{Binding CurrentPage}" />
+            </Grid>
+        </SplitView>
+    </DockPanel>
+</Window>

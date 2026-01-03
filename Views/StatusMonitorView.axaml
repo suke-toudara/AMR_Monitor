@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AMR_Monitor.Views.StatusMonitorView">
+    
+    <Grid ColumnDefinitions="2*,Auto,*">
+        <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Copy"/>
+                    <MenuItem Header="Paste"/>
+                </ContextMenu>
+            </ScrollViewer.ContextMenu>
+            <Border Name="ImageBorder" ClipToBounds="True">
+                <Image Name="ZoomableImage"
+                    Source="/Assets/map.png"
+                    Stretch="Uniform"
+                    RenderTransformOrigin="0.5,0.5">
+                </Image>
+            </Border>
+        </ScrollViewer>
+
+        <GridSplitter Grid.Column="1" 
+                      Width="5" 
+                      Background="#555555"
+                      ResizeDirection="Columns"/>
+
+        <Grid Grid.Column="2"
+            Margin="12"
+            RowDefinitions="*,*">
+
+            <Border Grid.Row="0" 
+                    Background="Gainsboro"
+                    BorderBrush="Black"
+                    BorderThickness="3"
+                    CornerRadius="3"
+                    Padding="10" 
+                    Margin="10">
+                <Expander VerticalAlignment="Top">
+                    <Expander.Header>
+                        Hidden Search
+                    </Expander.Header>
+                    <Grid RowDefinitions="*,*" ColumnDefinitions="150,*">
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                VerticalAlignment="Center">Search</TextBlock>
+                        <TextBox Grid.Row="0" Grid.Column="1"
+                                Watermark="Search text" Width="200" />
+                        <TextBlock Grid.Row="1" Grid.Column="0"
+                                VerticalAlignment="Center">Case sensitive?</TextBlock>
+                        <CheckBox Grid.Row="1" Grid.Column="1" />
+                    </Grid>
+                </Expander>
+            </Border>
+                
+            <Border Grid.Row="1"
+                    Background="Gainsboro"
+                    BorderBrush="Black"
+                    BorderThickness="3"
+                    CornerRadius="3"
+                    Padding="10" 
+                    Margin="10">
+                <StackPanel>
+                    <TextBlock Text="Battery" Margin="10" FontSize="16" FontWeight="Bold"/> 
+                    <ProgressBar Margin="10" Height="30" 
+                        Minimum="0" Maximum="100" Value="14"
+                        ShowProgressText="True"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
